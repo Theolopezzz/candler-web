@@ -14,7 +14,7 @@ const products = [
     featured: true,
     price: 20000,
     originalPrice: null,
-    stock: 3
+    stock: 2
   },
   {
     id: 2,

@@ -37,34 +37,33 @@ function Cart() {
   async function handleCheckout(event) {
     event.preventDefault()
 
+    if (isSubmitting || cartItems.length === 0) {
+      return
+    }
+
     setCheckoutError('')
     setIsSubmitting(true)
 
     try {
+      // Primero guardamos el correo en Supabase
       await saveCustomerContact({
         email: customerEmail,
         acceptsMarketing,
       })
 
+      // Generamos el mensaje con los productos
       const whatsappUrl = getCartWhatsAppUrl(cartItems)
 
-      window.open(
-        whatsappUrl,
-        '_blank',
-        'noopener,noreferrer',
-      )
+      // Redirigimos directamente a WhatsApp
+      window.location.assign(whatsappUrl)
+
     } catch (error) {
-      console.error('Error al registrar el correo:', {
-        message: error.message,
-        code: error.code,
-        details: error.details,
-        hint: error.hint,
-      })
+      console.error('Error al registrar el correo:', error)
 
       setCheckoutError(
         'No pudimos registrar el correo. Revisá los datos e intentá nuevamente.',
       )
-    } finally {
+
       setIsSubmitting(false)
     }
   }
